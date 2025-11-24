@@ -1,0 +1,1 @@
+Este skeleton no incluye proyecto Android completo. Copia estos archivos dentro de un proyecto Flutter existente o crea un nuevo proyecto `flutter create urbanfood_app` y pega `lib/` y `pubspec.yaml`.

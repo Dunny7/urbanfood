@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del Dueño - Urban Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>📊 Panel del Dueño</h1>
+  <button onclick="cerrarSesion()">Cerrar sesión</button>
+  
+  <div id="reporte">
+    <h2>Reporte de Ventas</h2>
+    <pre id="ventas"></pre>
+  </div>
+
+  <script>
+    const API_URL = "http://192.168.80.18:5000";
+
+    async function cargarReporte() {
+      const res = await fetch(`${API_URL}/sales`);
+      const data = await res.json();
+      document.getElementById("ventas").textContent = JSON.stringify(data, null, 2);
+    }
+
+    function cerrarSesion() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+
+    // Evitar acceso si no es dueño
+    if (localStorage.getItem("rol") !== "owner") {
+      alert("Acceso denegado");
+      window.location.href = "login.html";
+    } else {
+      cargarReporte();
+    }
+  </script>
+</body>
+</html>

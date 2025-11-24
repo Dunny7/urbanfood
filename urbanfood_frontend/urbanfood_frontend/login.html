@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Food - Iniciar Sesión</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🍔 Urban Food</h1>
+
+  <div class="login-box">
+    <h2>Inicio de Sesión</h2>
+    <input type="email" id="email" placeholder="Correo electrónico" required>
+    <input type="password" id="password" placeholder="Contraseña" required>
+    <button onclick="login()">Iniciar Sesión</button>
+
+    <p id="msg" style="color:red; margin-top:10px;"></p>
+  </div>
+
+  <script>
+    const API_URL = "http://192.168.80.18:5000"; // ⚠️ Cambia si tu IP local cambia
+
+    async function login() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const msg = document.getElementById("msg");
+
+      if (!email || !password) {
+        msg.textContent = "Por favor ingresa tus credenciales.";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          msg.textContent = data.error || "Error en las credenciales.";
+          return;
+        }
+
+        msg.style.color = "green";
+        msg.textContent = "✅ Bienvenido " + data.role;
+
+        // Guarda el rol del usuario en el almacenamiento local
+        localStorage.setItem("userRole", data.role);
+
+        // Redirige según el rol
+        setTimeout(() => {
+          if (data.role === "owner") {
+            window.location.href = "dashboard.html";  // vista del dueño
+          } else {
+            window.location.href = "index.html";  // vista del vendedor
+          }
+        }, 1000);
+
+      } catch (err) {
+        msg.textContent = "Error al conectar con el servidor.";
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>
